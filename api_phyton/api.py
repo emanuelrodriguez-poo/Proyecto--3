@@ -15,16 +15,18 @@ df_pts = gpd.read_file(PATH_PARADEROS)
 @app.route("/fontibon")
 def get_fontibon():
     df_loc = gpd.read_file(PATH_LOCALIDADES)
+    
     fontibon = df_loc[df_loc['LocCodigo'] == '09']
     return fontibon.to_json()
 
 @app.route("/sitp")
 def get_sitp():
+    
     df_pts = gpd.read_file(PATH_PARADEROS)
-
+    
     puntos_fontibon = df_pts[df_pts['localidad_'] == 9]
     
     return puntos_fontibon.to_json()
 
 if __name__ == "__main__":
-    app.run(port=5000, debug=True)  
+    app.run(port=5000, debug=True)
